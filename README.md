@@ -14,10 +14,15 @@ Open the HTML files in a browser (hover, press Tab, click; the sun/"Toggle dark"
 |---|---|
 | ![Tokens light](preview-tokens-light.png) | ![Tokens dark](preview-tokens-dark.png) |
 
+| Example app screens (light) | Example app screens (dark) |
+|---|---|
+| ![App light](preview-app-light.png) | ![App dark](preview-app-dark.png) |
+
 - [`demo-buttons.html`](demo-buttons.html) - filled, tonal, elevated, outlined, text buttons, icon buttons, FABs, segmented button, chips and cards, with Material 3 state layers and ripple. Dark version: [`preview-buttons-dark.png`](preview-buttons-dark.png).
 - [`demo-settings.html`](demo-settings.html) - complete settings screen with a main-switch tonal box, M3 switches, slider and grouped rows.
 - [`android-snippets.md`](android-snippets.md) - the same design as Android XML and Kotlin: light and night `colors.xml`, `themes.xml`, buttons, `MaterialSwitch`, main-switch card, Slider and a Preference-library settings screen.
 
+- [`demo-app.html`](demo-app.html) - two example app screens built with the skill: a home screen (search, chips, progress card, stat cards, list rows, extended FAB, navigation bar) and an add-task bottom sheet.
 - [`demo-tokens.html`](demo-tokens.html) - visual token sheet: color roles, elevation levels, shape scale, type scale, state layers and window size classes, light and dark.
 - [`compose-snippets.md`](compose-snippets.md) - Jetpack Compose theme, buttons and settings screen (not compiled here; check against your Compose BOM).
 - [`reference-tokens.md`](reference-tokens.md) - Material 3 token lookup tables and a web/Flutter/Compose component name mapping.
@@ -42,6 +47,10 @@ git clone https://github.com/bollattime/android-material3-look.git .claude/skill
 Claude.ai / Claude app: download this repo as a ZIP (Code > Download ZIP) and upload it under Settings > Capabilities > Skills, if your plan allows custom skills.
 
 Then ask, for example: "Use the android-material3-look skill to restyle my settings screen."
+
+## Credits
+
+Created by [bollattime](https://github.com/bollattime) together with Claude (Anthropic), which is credited as co-author on commits.
 
 ## License
 
