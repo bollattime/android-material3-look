@@ -1,0 +1,94 @@
+---
+name: android-material3-look
+description: Make an app (native Views/Compose or a WebView/HTML app) look and feel like standard Android Studio / Material 3 - settings screens, buttons, switches, touch feedback, card shadows, color roles, dark theme, accessibility. Based on developer.android.com pages.
+---
+
+# Android Studio / Material 3 look and feel
+
+Goal: the app should look and feel like "standard Android" while keeping the owner's own colors, artwork, mascot and flat/pastel style. Keep answers short and direct. Reply in the user's language.
+
+## 0. Before you start
+1. Identify the app type: **native (Views/Compose)** or **WebView + HTML**. A WebView app has no native widgets, so the same look is reproduced with CSS (see section 9).
+2. Ask or confirm scope. Default scope: settings screen, buttons, touch effects, color roles, shadow. Do **not** change the bottom/floating navigation bar except for adding the thin card-style shadow. Do not change layout, artwork or the owner's brand colors unless asked.
+3. Apply to the home screen and settings screen first, get approval, then roll out. Back up the file before large edits.
+4. When a fact may have changed, re-read the linked developer.android.com page. Numbers below come from those pages unless marked "M3 spec".
+
+## 1. Library and theme (Material Components getting-started, Material for Android)
+- Views: `com.google.android.material:material`. Material3 themes need **1.5.0+**; Material3 Expressive needs **1.14.0+**. Never mix with `com.android.support:design`.
+- Use a `Theme.Material3.*` parent (recommended `Theme.Material3.DayNight.NoActionBar`). Material3 themes auto-swap `Button`, `CheckBox`, `RadioButton`, `TextView`, `AutoCompleteTextView` for Material versions.
+- Use `AppCompatActivity`. If the theme is `Theme.AppCompat` or `Theme.MaterialComponents`, missing attributes (`colorPrimaryContainer`, `colorOutline`, `colorSurface`, `textAppearanceDisplayLarge`, ...) cause `ThemeEnforcement` errors.
+- Since 1.13.0-alpha12 R classes are non-transitive: write `com.google.android.material.R.attr.colorOnPrimary`.
+- Current requirements on that page: compileSdk 36.1+, minSdk 23+, Gradle 8.13, AGP 8.13.0. Set the Gradle JDK to 17 or 21.
+- Note: the Views-based MDC-Android library is in **maintenance mode** and Android recommends Jetpack Compose with Material 3 for new work. Mention this in one sentence; do not force a migration.
+
+## 2. Styles and themes (Styles and Themes)
+- A style applies to one View; a theme applies to an app, activity or view tree. Styles use semantic names (`colorPrimary`); real colors live in the theme, so night mode only swaps the theme.
+- Always derive from a `parent`. Use dot notation (`MyStyle.Large`) only to extend your own styles; if both are given, `parent` wins.
+- Never hard-code colors. Use `?attr/colorSurface`, `?attr/colorOnSurface`, `?android:attr/textColorPrimary`, `?attr/colorControlNormal`.
+- One widget: `style=`. All buttons: `buttonStyle` in the theme. Precedence (high to low): text span, code-set attributes, direct attributes, `style`, default style, theme, `textAppearance`.
+- `TextAppearance` works at character level only (no `lineHeight`, `lines`, `breakStrategy`).
+
+## 3. Color roles (Themes design guide, Dynamic Color, M3 color system)
+- A color scheme maps tones to roles. Five key colors (Primary, Secondary, Tertiary, Neutral, Neutral variant), each a **13-tone** palette. Use semantic tokens: `colorPrimary`, `colorOnPrimary`, `colorPrimaryContainer`, `colorOnPrimaryContainer`, `colorSecondaryContainer`, `colorSurface`, `colorOnSurface`, `colorOutline`, `colorError`.
+- Light theme tone mapping (M3 spec, not on developer.android.com): primary = tone 40, onPrimary = tone 100, primaryContainer = tone 90, onPrimaryContainer = tone 10. Generate light/dark schemes from the owner's brand color with Material Theme Builder.
+- Pick one primary theme source (dynamic **or** custom). Avoid many theme combinations.
+- Dynamic Color (Android 12+): `DynamicColors.applyToActivitiesIfAvailable(this)` in `Application.onCreate()`, theme parent `ThemeOverlay.Material3.DynamicColors.DayNight`. Unsupported devices fall back to the theme's own colors. If brand colors must not change, do not enable dynamic color, or keep brand colors separate / harmonize them with `HarmonizedColors.applyToContextIfAvailable()`.
+- Palette API (`androidx.palette:palette:1.0.0`) extracts colors from images; swatches can be `null`, cache for lists, do not run on the main thread.
+
+## 4. Shape, icons, type
+- Corner radius sets the app's character. Keep the owner's existing roundness. M3 defaults (spec): small 8dp, cards 12dp, large containers 16-28dp, buttons and switches fully rounded.
+- Icons: one style only (Filled, Outlined, Sharp, Rounded, Two Tone). Android Studio: **res > New > Vector Asset > Clip art**. Default 24x24dp, vector max 200x200dp, draw icons black (`#FF000000`) and tint them. Decorative icons get no `contentDescription`.
+- Font: Roboto by default. Use **sp** for text so system font scaling works.
+
+## 5. Shadow and cards (Material for Android, CardView, Shadows and clipping)
+- Every View has a Z: **Z = elevation + translationZ** (dp). Higher Z = larger, softer shadow and drawn on top. The parent draws the shadow and may clip it, so leave margin.
+- The background drawable (outline) defines the shadow shape and the ripple area. `setClipToOutline` only supports rect, circle, rounded rect and is expensive; do not animate the clip shape.
+- Cards: `MaterialCardView` (CardView page: `cardElevation`, `cardCornerRadius`, `cardBackgroundColor`; real elevation needs API 21+).
+- Web/CSS equivalent (thin natural card shadow, approximate M3 elevation 1 and 2):
+  - `--shadow-1: 0 1px 2px rgba(0,0,0,.30), 0 1px 3px 1px rgba(0,0,0,.15);` (cards, buttons)
+  - `--shadow-2: 0 1px 2px rgba(0,0,0,.30), 0 2px 6px 2px rgba(0,0,0,.15);` (bottom bar, floating items)
+
+## 6. Settings screens (Settings, Organize, Components and attributes, Customize, Use saved values, Android settings design guidelines)
+**Native architecture**
+- `androidx.preference:preference-ktx:1.2.0`. Hierarchy in `res/xml/preferences.xml` (`PreferenceScreen`), loaded in `PreferenceFragmentCompat.onCreatePreferences()`. Every Preference needs a **unique `key`**. `android.preference` is deprecated. Nested `<PreferenceScreen>` is no longer supported; use `app:fragment` plus `OnPreferenceStartFragmentCallback` for sub-screens.
+- Components: `SwitchPreferenceCompat` (booleans; **preferred over CheckBox**), `ListPreference` (radio dialog, the "dropdown"), `MultiSelectListPreference`, `SeekBarPreference`, `EditTextPreference`, `Preference` (plain link). `entries` and `entryValues` must have equal length. `dependency` disables a child when its switch is off. With `initialExpandedChildrenCount`, give the `PreferenceCategory` a `key`. Use `app:useSimpleSummaryProvider="true"` or a `summaryProvider` for live summaries.
+- Storage: `SharedPreferences` by default, `PreferenceDataStore` for cloud / per-user data. `OnPreferenceChangeListener` fires **before** the value is saved, `OnSharedPreferenceChangeListener` **after**; the latter is held weakly, so keep it in a field and register in `onResume`, unregister in `onPause`.
+
+**Design rules (Android settings design guidelines)**
+- Max **10-15** items per screen; frequently used first; move extras to a sub-screen. "Advanced" only when **3+** items are hidden; its summary is one line, truncated with an ellipsis.
+- Short, meaningful titles, key word first, negatives rephrased neutrally. Avoid vague titles ("General settings"), generic verbs (set, change, manage, use) and jargon. Show the **current value/status under the title**.
+- Prefer switches; checkboxes only for negative actions (restrict, block) or to reduce the number of switches. Radio buttons never next to sliders, menus or switches. Prefer dialogs/radios over dropdown menus.
+- **Main setting**: a top switch that turns a whole feature on/off; when off, related settings are disabled. For a setting reachable from several places, use one separate screen with multiple entry points.
+- Dividers separate **groups**, not single items; a group header needs a divider; a footer sits below a divider. Avoid links (if needed: accent color, no underline). No menus on long press. Avoid overflow menus; search and help live in the toolbar. Positive screen buttons use the theme color, negative ones gray.
+- Row sizes (M3 list spec; developer pages give no dp): 56dp one line, 72dp two lines, 88dp three lines; 16dp horizontal padding; 24dp icons.
+- **Main-switch box** (tonal toggle card): full width, ~28dp radius, min height 72dp, `primaryContainer` background with `onPrimaryContainer` text, M3 switch 52x32dp on the right, a check icon on the thumb when on. The whole box is the tap target.
+
+## 7. Buttons, touch feedback, accessibility (Accessibility, Material for Android, animation overview)
+- Button types: filled (primary action), tonal, outlined, text. One dominant filled button per screen. Visible height ~40dp, but the **touch target is at least 48x48dp** with 8dp+ between targets. For small visuals, pad up to 48dp (`minWidth`/`minHeight` or padding sum).
+- Touch feedback (ripple) is built into standard views; custom views use `?attr/selectableItemBackground` (or `...Borderless`). On the web use an `:active` overlay of `onSurface`/`primary` at ~8-12% plus `-webkit-tap-highlight-color: transparent`.
+- Contrast: text under 18sp (or bold under 14sp) needs **4.5:1**, other text **3:1**; M3 also expects 3:1 for icons and control outlines. Never rely on color alone. Give every interactive element a unique `contentDescription` describing the action ("Submit", not "Submit button"). Test with Accessibility Scanner.
+- Animation: guide the eye, do not overdo it; prefer physics-based (spring) animations.
+
+## 8. Dark theme (Dark theme, WebView dark theme)
+- Use a `DayNight` theme, no hard-coded light colors or icons, `values-night` resources. In-app options: Light / Dark / **System default (recommended)**. API 31+: `UiModeManager.setApplicationNightMode`; older: `AppCompatDelegate.setDefaultNightMode`. Splash backgrounds use `?android:attr/colorBackground`.
+- Force Dark is only a compatibility fallback; ship a real dark theme.
+- WebView: write dark styles with `prefers-color-scheme` and `<meta name="color-scheme" content="dark light">`. On Android 13+ targets call `WebSettingsCompat.setAlgorithmicDarkeningAllowed(settings, true)`; if you ship your own dark CSS use `DARK_STRATEGY_WEB_THEME_DARKENING_ONLY`. Algorithmic darkening can wreck pastel artwork, so test images.
+
+## 9. Applying it to a WebView / HTML app
+1. Create one `:root` token block: color roles, `--shadow-1/2`, radii, 48px touch targets, row heights. Do not delete old classes; map new tokens onto existing ones so changes are reversible.
+2. Rebuild the settings screen per section 6 (grouped rows, title plus value, main-setting tonal boxes, M3 switch).
+3. Buttons and cards: sections 5 and 7. Touch feedback: ripple-like layer plus `:active`.
+4. If Material Web components are wanted, **bundle them locally** (esbuild, pinned version, no CDN, keep a CSS fallback). `@material/web` is in maintenance mode, so plain CSS is a fine choice for critical pieces.
+5. In the native wrapper use `Theme.Material3.DayNight.NoActionBar`; match status/navigation bar colors to the page background; configure WebView dark mode per section 8.
+6. After each step, report a short change list and wait for approval before moving to the next screen.
+
+## 10. Finish checklist
+- Contrast ratios actually computed (4.5:1 text, 3:1 controls)?
+- Touch targets >= 48dp, gaps >= 8dp?
+- Settings: <= 15 items per screen, every row has title plus status?
+- Bottom bar layout, artwork and brand colors untouched (only the shadow added)?
+- Light and dark screenshots checked?
+- Report: what changed, in which files, how to roll back.
+
+## Sources
+developer.android.com: develop/ui/views/components/settings (+ organize-your-settings, customize-your-settings, components-and-attributes, use-saved-values), design/material, design/ui/mobile/guides/styles/themes, develop/ui/views/theming/themes, dynamic-colors, darktheme, guide/webapps/dark-theme, guide/topics/ui/layout/cardview, training/material/shadows-clipping, training/material/palette-colors, guide/topics/ui/accessibility/apps, studio/write/vector-asset-studio, training/animation/overview. Also source.android.com/docs/core/settings/settings-guidelines and the material-components-android getting-started doc. M3 component dimensions come from the m3.material.io specification.
