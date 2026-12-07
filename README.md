@@ -24,6 +24,8 @@ Open the HTML files in a browser (hover, press Tab, click; the sun/"Toggle dark"
 |---|---|
 | ![Tokens light](preview-tokens-light.png) | ![Tokens dark](preview-tokens-dark.png) |
 
+![Example app screens: home screen and add-task bottom sheet](example-app-screens.png)
+
 | Example app screens (light) | Example app screens (dark) |
 |---|---|
 | ![App light](preview-app-light.png) | ![App dark](preview-app-dark.png) |
