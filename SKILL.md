@@ -1,6 +1,6 @@
 ---
 name: android-material3-look
-description: Make an app (native Views/Compose or a WebView/HTML app) look and feel like standard Android Studio / Material 3 - settings screens, buttons, switches, touch feedback, card shadows, color roles, dark theme, accessibility. Based on developer.android.com pages.
+description: Make an app (native Views/Compose or a WebView/HTML app) look and feel like standard Android Studio / Material 3 - settings screens, buttons, switches, touch feedback, card shadows, color roles, dark theme, accessibility. Includes platform paths (Compose, Views, Flutter, web), token tables, anti-patterns and an audit mode. Based on developer.android.com pages.
 ---
 
 # Android Studio / Material 3 look and feel
@@ -12,6 +12,16 @@ Goal: the app should look and feel like "standard Android" while keeping the own
 2. Ask or confirm scope. Default scope: settings screen, buttons, touch effects, color roles, shadow. Do **not** change the bottom/floating navigation bar except for adding the thin card-style shadow. Do not change layout, artwork or the owner's brand colors unless asked.
 3. Apply to the home screen and settings screen first, get approval, then roll out. Back up the file before large edits.
 4. When a fact may have changed, re-read the linked developer.android.com page. Numbers below come from those pages unless marked "M3 spec".
+
+## 0b. Choose the platform path
+| Target | Preferred path |
+|---|---|
+| New or modern Android app | **Jetpack Compose** with `androidx.compose.material3` (`compose-snippets.md`). Compose is where new Material work lands. |
+| Existing XML/Views app | Material Components for Android (1.5.0+ for Material 3; 1.14.0+ adds Expressive). The library is in maintenance mode, so keep changes small (`android-snippets.md`). |
+| Flutter | `useMaterial3: true` and `ColorScheme.fromSeed(seedColor: ...)`; do not hand-roll colors. |
+| WebView / HTML / web app | CSS custom properties from `demo-*.html` (section 9). `@material/web` is in maintenance mode and has no Expressive components; bundle locally if used. |
+Look up exact values in `reference-tokens.md` (shape, elevation, type, state layers, motion, window size classes, component name mapping) instead of guessing.
+Material 3 Expressive (larger shapes, springs, more emphasis) is optional: use it only when the owner asks, and only where the platform supports it.
 
 ## 1. Library and theme (Material Components getting-started, Material for Android)
 - Views: `com.google.android.material:material`. Material3 themes need **1.5.0+**; Material3 Expressive needs **1.14.0+**. Never mix with `com.android.support:design`.
@@ -82,11 +92,25 @@ Goal: the app should look and feel like "standard Android" while keeping the own
 5. In the native wrapper use `Theme.Material3.DayNight.NoActionBar`; match status/navigation bar colors to the page background; configure WebView dark mode per section 8.
 6. After each step, report a short change list and wait for approval before moving to the next screen.
 
+## 9b. Anti-patterns (do not do these)
+- Mixing Material Design 2 and 3 (`Theme.MaterialComponents.*` with Material 3 widgets, `@material/mdc-*` with `@material/web`).
+- Hard-coded hex colors in components. Use color roles and keep the `X` / `onX` pairing (never `primary` text on `primaryContainer`).
+- Using `outline` for dividers (use `outlineVariant`) or `outlineVariant` for text-field borders (use `outline`).
+- Magic corner radii instead of shape tokens; unequal radii inside one component group.
+- Touch targets under 48dp, or relying on color alone to show state.
+- Ignoring large screens: stretching text to full width, or phone layouts on tablets/foldables (use window size classes).
+- Adding shadows everywhere. Material 3 shows depth with tonal surface roles first. Shadows are allowed here only where the owner asks for them (the thin card shadow) or where a surface sits on a busy background; do not add them to buttons, app bars or the bottom bar.
+- Several filled (primary) buttons competing on one screen.
+
+## 9c. Audit mode
+When asked to audit, review or score an app, follow `audit.md`: score each category 0-10, give file and line references, list fixes in priority order. Run the quick grep checks there before writing the report.
+
 ## 10. Finish checklist
 - Contrast ratios actually computed (4.5:1 text, 3:1 controls)?
 - Touch targets >= 48dp, gaps >= 8dp?
 - Settings: <= 15 items per screen, every row has title plus status?
 - Bottom bar layout, artwork and brand colors untouched (only the shadow added)?
+- No item from the anti-pattern list (9b) left in the changed files?
 - Light and dark screenshots checked?
 - Report: what changed, in which files, how to roll back.
 
@@ -95,8 +119,12 @@ Use these as the source of truth for look, sizes and states instead of inventing
 - `demo-buttons.html` - filled, tonal, elevated, outlined and text buttons (with and without icon, disabled, destructive), icon buttons, FABs, segmented button, chips, three card types. Includes state layers (hover 8%, focus/pressed 10%), ripple, light and dark theme.
 - `demo-settings.html` - a full settings screen: main-switch tonal box, grouped rows with title plus value, M3 switches (52x32dp, check icon on the thumb), slider, theme color dots, dividers, footer. Rows are 72dp two-line with 24dp icons.
 - `android-snippets.md` - the same design for Android Views: `colors.xml` (light and night), `themes.xml` with all Material 3 color roles, button/FAB/slider/MaterialSwitch layouts, the main-switch `MaterialCardView`, and a Preference-library settings screen with its Kotlin fragment.
+- `demo-tokens.html` - a visual token sheet: all color roles for light and dark, elevation levels 0-5 (tonal overlay plus shadow), shape scale, type scale, state layers, and window size classes.
+- `compose-snippets.md` - Jetpack Compose version of the same design: `AppTheme` with the full light/dark `ColorScheme`, button gallery, FABs, chips, settings screen with a main-switch card, and window size classes.
+- `reference-tokens.md` - lookup tables for shape, elevation, type, state layers, color pairing, motion and window size classes, plus a component name mapping (web, Flutter, Compose).
+- `audit.md` - the Material 3 audit procedure, scoring rubric, quick grep checks and report template.
 - `preview-*.png` - screenshots of the demos in light and dark theme.
 When the app is a WebView/HTML app, copy the CSS custom properties and the `.btn`, `.sw`, `.msw`, `.row`, `.slider` rules from the demo HTML and map them onto the app's existing classes.
 
 ## Sources
-developer.android.com: develop/ui/views/components/settings (+ organize-your-settings, customize-your-settings, components-and-attributes, use-saved-values), design/material, design/ui/mobile/guides/styles/themes, develop/ui/views/theming/themes, dynamic-colors, darktheme, guide/webapps/dark-theme, guide/topics/ui/layout/cardview, training/material/shadows-clipping, training/material/palette-colors, guide/topics/ui/accessibility/apps, studio/write/vector-asset-studio, training/animation/overview. Also source.android.com/docs/core/settings/settings-guidelines and the material-components-android getting-started doc. M3 component dimensions come from the m3.material.io specification.
+developer.android.com: develop/ui/views/components/settings (+ organize-your-settings, customize-your-settings, components-and-attributes, use-saved-values), design/material, design/ui/mobile/guides/styles/themes, develop/ui/views/theming/themes, dynamic-colors, darktheme, guide/webapps/dark-theme, guide/topics/ui/layout/cardview, training/material/shadows-clipping, training/material/palette-colors, guide/topics/ui/accessibility/apps, studio/write/vector-asset-studio, training/animation/overview. Also source.android.com/docs/core/settings/settings-guidelines and the material-components-android getting-started doc. M3 component dimensions come from the m3.material.io specification. Compose guidance follows developer.android.com/develop/ui/compose/designsystems/material3 and the Material 3 token tables in `reference-tokens.md`.
