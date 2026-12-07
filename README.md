@@ -1,5 +1,13 @@
 # android-material3-look
 
+![Android Material 3 look - a Claude skill](social-preview.png)
+
+**Install in one line (Claude Code):**
+
+```bash
+git clone https://github.com/bollattime/android-material3-look.git ~/.claude/skills/android-material3-look
+```
+
 A Claude skill that makes an app (native Views/Compose or a WebView/HTML app) look and feel like standard Android Studio / Material 3: settings screens, buttons, switches, touch feedback, card shadows, color roles, dark theme and accessibility. It covers Compose, Views, Flutter and web paths, lists anti-patterns, and has an audit mode. It is built from the official developer.android.com and source.android.com pages, which are listed as sources inside the skill.
 
 ## Examples
