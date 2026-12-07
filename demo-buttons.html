@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Material 3 buttons</title>
+<style>
+:root{
+  --md-primary: #4F54B5;
+  --md-on-primary: #FFFFFF;
+  --md-primary-container: #E1E0FF;
+  --md-on-primary-container: #03006D;
+  --md-secondary: #5C5D72;
+  --md-on-secondary: #FFFFFF;
+  --md-secondary-container: #E1E0F9;
+  --md-on-secondary-container: #191A2C;
+  --md-tertiary: #78536A;
+  --md-tertiary-container: #FFD8ED;
+  --md-on-tertiary-container: #2E1125;
+  --md-error: #BA1A1A;
+  --md-on-error: #FFFFFF;
+  --md-error-container: #FFDAD6;
+  --md-on-error-container: #410002;
+  --md-surface: #FCF8FD;
+  --md-on-surface: #1B1B1F;
+  --md-surface-variant: #E4E1EC;
+  --md-on-surface-variant: #46464F;
+  --md-outline: #777680;
+  --md-outline-variant: #C7C5D0;
+  --md-surface-container-lowest: #FFFFFF;
+  --md-surface-container-low: #F6F2F7;
+  --md-surface-container: #F0EDF1;
+  --md-surface-container-high: #EAE7EC;
+  --md-surface-container-highest: #E5E1E6;
+  --md-inverse-surface: #313034;
+  --md-inverse-on-surface: #F3EFF4;
+  --md-inverse-primary: #BFC1FF;
+  --elev-1: 0 1px 2px rgba(0,0,0,.30), 0 1px 3px 1px rgba(0,0,0,.15);
+  --elev-2: 0 1px 2px rgba(0,0,0,.30), 0 2px 6px 2px rgba(0,0,0,.15);
+  --elev-3: 0 1px 3px rgba(0,0,0,.30), 0 4px 8px 3px rgba(0,0,0,.15);
+  --font: Roboto, "Google Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+:root[data-theme="dark"]{
+  --md-primary: #BFC1FF;
+  --md-on-primary: #1D2085;
+  --md-primary-container: #363A9B;
+  --md-on-primary-container: #E1E0FF;
+  --md-secondary: #C5C4DD;
+  --md-on-secondary: #2E2F42;
+  --md-secondary-container: #454559;
+  --md-on-secondary-container: #E1E0F9;
+  --md-tertiary: #E8B9D4;
+  --md-tertiary-container: #5F3C52;
+  --md-on-tertiary-container: #FFD8ED;
+  --md-error: #FFB4AB;
+  --md-on-error: #690005;
+  --md-error-container: #93000A;
+  --md-on-error-container: #FFDAD6;
+  --md-surface: #131316;
+  --md-on-surface: #E5E1E6;
+  --md-surface-variant: #46464F;
+  --md-on-surface-variant: #C7C5D0;
+  --md-outline: #918F9A;
+  --md-outline-variant: #46464F;
+  --md-surface-container-lowest: #0E0E11;
+  --md-surface-container-low: #1B1B1F;
+  --md-surface-container: #201F23;
+  --md-surface-container-high: #2A292D;
+  --md-surface-container-highest: #353438;
+  --md-inverse-surface: #E5E1E6;
+  --md-inverse-on-surface: #313034;
+  --md-inverse-primary: #4F54B5;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+  --md-primary: #BFC1FF;
+  --md-on-primary: #1D2085;
+  --md-primary-container: #363A9B;
+  --md-on-primary-container: #E1E0FF;
+  --md-secondary: #C5C4DD;
+  --md-on-secondary: #2E2F42;
+  --md-secondary-container: #454559;
+  --md-on-secondary-container: #E1E0F9;
+  --md-tertiary: #E8B9D4;
+  --md-tertiary-container: #5F3C52;
+  --md-on-tertiary-container: #FFD8ED;
+  --md-error: #FFB4AB;
+  --md-on-error: #690005;
+  --md-error-container: #93000A;
+  --md-on-error-container: #FFDAD6;
+  --md-surface: #131316;
+  --md-on-surface: #E5E1E6;
+  --md-surface-variant: #46464F;
+  --md-on-surface-variant: #C7C5D0;
+  --md-outline: #918F9A;
+  --md-outline-variant: #46464F;
+  --md-surface-container-lowest: #0E0E11;
+  --md-surface-container-low: #1B1B1F;
+  --md-surface-container: #201F23;
+  --md-surface-container-high: #2A292D;
+  --md-surface-container-highest: #353438;
+  --md-inverse-surface: #E5E1E6;
+  --md-inverse-on-surface: #313034;
+  --md-inverse-primary: #4F54B5;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--md-surface);color:var(--md-on-surface);font:400 14px/20px var(--font);letter-spacing:.25px}
+h1{font:400 28px/36px var(--font);margin:0}
+h2{font:500 14px/20px var(--font);letter-spacing:.1px;color:var(--md-primary);margin:0 0 12px}
+.svg{width:24px;height:24px;fill:currentColor;flex:none}
+.svg.s18{width:18px;height:18px}
+/* state layer + ripple */
+.sl{position:relative;overflow:hidden;cursor:pointer;user-select:none;outline:none}
+.sl::before{content:"";position:absolute;inset:0;border-radius:inherit;background:currentColor;opacity:0;transition:opacity .15s}
+.sl:hover::before{opacity:.08}
+.sl:focus-visible::before{opacity:.10}
+.sl:active::before{opacity:.10}
+.sl[disabled],.sl[aria-disabled="true"]{pointer-events:none}
+.rp{position:absolute;border-radius:50%;background:currentColor;opacity:.12;transform:scale(0);pointer-events:none;animation:rp .5s cubic-bezier(.2,0,0,1) forwards}
+@keyframes rp{to{transform:scale(1);opacity:0}}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 24px;border:0;border-radius:20px;font:500 14px/20px var(--font);letter-spacing:.1px;white-space:nowrap;transition:box-shadow .2s}
+.btn.has-icon{padding-left:16px}
+.btn.filled{background:var(--md-primary);color:var(--md-on-primary)}
+.btn.filled:hover{box-shadow:var(--elev-1)}
+.btn.tonal{background:var(--md-secondary-container);color:var(--md-on-secondary-container)}
+.btn.tonal:hover{box-shadow:var(--elev-1)}
+.btn.elevated{background:var(--md-surface-container-low);color:var(--md-primary);box-shadow:var(--elev-1)}
+.btn.elevated:hover{box-shadow:var(--elev-2)}
+.btn.outlined{background:transparent;color:var(--md-primary);border:1px solid var(--md-outline)}
+.btn.text{background:transparent;color:var(--md-primary);padding:0 12px}
+.btn.text.has-icon{padding-left:12px;padding-right:16px}
+.btn.danger{background:var(--md-error);color:var(--md-on-error)}
+.btn[disabled]{background:color-mix(in srgb,var(--md-on-surface) 12%,transparent);color:color-mix(in srgb,var(--md-on-surface) 38%,transparent);box-shadow:none;border-color:transparent}
+.btn.outlined[disabled]{background:transparent;border-color:color-mix(in srgb,var(--md-on-surface) 12%,transparent)}
+.btn.text[disabled]{background:transparent}
+.touch{position:relative;display:inline-flex}
+.touch::after{content:"";position:absolute;left:0;right:0;top:50%;height:48px;transform:translateY(-50%)}
+/* icon buttons */
+.ib{width:40px;height:40px;border-radius:50%;border:0;display:inline-flex;align-items:center;justify-content:center;background:transparent;color:var(--md-on-surface-variant)}
+.ib.filled{background:var(--md-primary);color:var(--md-on-primary)}
+.ib.tonal{background:var(--md-secondary-container);color:var(--md-on-secondary-container)}
+.ib.outlined{border:1px solid var(--md-outline);color:var(--md-on-surface-variant)}
+.ib.sel{background:var(--md-primary);color:var(--md-on-primary)}
+/* FAB */
+.fab{border:0;display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--md-primary-container);color:var(--md-on-primary-container);box-shadow:var(--elev-3);font:500 14px/20px var(--font);letter-spacing:.1px}
+.fab.s{width:40px;height:40px;border-radius:12px}
+.fab.m{width:56px;height:56px;border-radius:16px}
+.fab.l{width:96px;height:96px;border-radius:28px}
+.fab.l .svg{width:36px;height:36px}
+.fab.ext{height:56px;padding:0 20px 0 16px;border-radius:16px}
+.fab:hover{box-shadow:var(--elev-3)}
+/* segmented, chips */
+.seg{display:inline-flex}
+.seg button{height:40px;padding:0 16px;border:1px solid var(--md-outline);background:transparent;color:var(--md-on-surface);font:500 14px/20px var(--font);letter-spacing:.1px;display:inline-flex;align-items:center;gap:8px;margin-left:-1px}
+.seg button:first-child{border-radius:20px 0 0 20px;margin-left:0}
+.seg button:last-child{border-radius:0 20px 20px 0}
+.seg button.on{background:var(--md-secondary-container);color:var(--md-on-secondary-container)}
+.chip{height:32px;padding:0 16px;border-radius:8px;border:1px solid var(--md-outline-variant);background:transparent;color:var(--md-on-surface-variant);font:500 14px/20px var(--font);letter-spacing:.1px;display:inline-flex;align-items:center;gap:8px}
+.chip.on{background:var(--md-secondary-container);color:var(--md-on-secondary-container);border-color:transparent;padding-left:8px}
+/* switch */
+.sw{position:relative;flex:none;width:52px;height:32px;border-radius:16px;border:2px solid var(--md-outline);background:var(--md-surface-container-highest);transition:background .2s,border-color .2s}
+.sw .th{position:absolute;left:6px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--md-outline);color:var(--md-on-primary-container);display:flex;align-items:center;justify-content:center;transition:all .2s cubic-bezier(.2,0,0,1)}
+.sw .th .svg{width:16px;height:16px;opacity:0;transition:opacity .15s}
+[aria-checked="true"] .sw{background:var(--md-primary);border-color:var(--md-primary)}
+[aria-checked="true"] .sw .th{left:22px;top:2px;width:24px;height:24px;background:var(--md-on-primary)}
+[aria-checked="true"] .sw .th .svg{opacity:1;color:var(--md-primary);width:16px;height:16px}
+[role="switch"]:active .sw .th{width:28px;height:28px;left:4px;top:2px}
+[role="switch"][aria-checked="true"]:active .sw .th{left:20px;top:0}
+.sw-off-pressed{}
+/* slider */
+.slider{position:relative;height:40px;display:flex;align-items:center;touch-action:none;cursor:pointer}
+.slider .tr{position:absolute;left:0;right:0;height:4px;border-radius:2px;background:var(--md-surface-container-highest)}
+.slider .ac{position:absolute;left:0;height:4px;border-radius:2px;background:var(--md-primary)}
+.slider .kn{position:absolute;width:20px;height:20px;border-radius:50%;background:var(--md-primary);transform:translateX(-50%);box-shadow:var(--elev-1)}
+.slider .kn::after{content:"";position:absolute;inset:-10px;border-radius:50%;background:var(--md-primary);opacity:0;transition:opacity .15s}
+.slider:hover .kn::after{opacity:.08}
+.slider:active .kn::after{opacity:.12}
+/* cards */
+.card{border-radius:12px;padding:16px}
+.card.elev{background:var(--md-surface-container-low);box-shadow:var(--elev-1)}
+.card.fill{background:var(--md-surface-container-highest)}
+.card.out{background:var(--md-surface);border:1px solid var(--md-outline-variant)}
+</style>
+</head>
+<body>
+
+<main style="max-width:880px;margin:0 auto;padding:24px 20px 56px">
+<header style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;gap:12px">
+<div><h1>Material 3 buttons</h1><div style="color:var(--md-on-surface-variant)">Common buttons, icon buttons, FABs, segmented buttons and chips with state layers and ripple. Hover, focus (Tab) and click them.</div></div>
+<button id="themeBtn" class="btn sl tonal">Toggle dark</button>
+</header>
+<h2>Common buttons</h2>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:20px"><span class="touch"><button class="btn sl filled">Filled</button></span><span class="touch"><button class="btn sl tonal">Tonal</button></span><span class="touch"><button class="btn sl elevated">Elevated</button></span><span class="touch"><button class="btn sl outlined">Outlined</button></span><span class="touch"><button class="btn sl text">Text</button></span></div>
+<h2>With leading icon</h2>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:20px"><span class="touch"><button class="btn sl filled has-icon"><svg class="svg s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>Add</button></span><span class="touch"><button class="btn sl tonal has-icon"><svg class="svg s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Save</button></span><span class="touch"><button class="btn sl elevated has-icon"><svg class="svg s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>Share</button></span><span class="touch"><button class="btn sl outlined has-icon"><svg class="svg s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>Edit</button></span><span class="touch"><button class="btn sl text has-icon"><svg class="svg s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Favorite</button></span></div>
+<h2>Disabled (12% container, 38% content)</h2>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:20px"><span class="touch"><button class="btn sl filled" disabled>Filled</button></span><span class="touch"><button class="btn sl tonal" disabled>Tonal</button></span><span class="touch"><button class="btn sl elevated" disabled>Elevated</button></span><span class="touch"><button class="btn sl outlined" disabled>Outlined</button></span><span class="touch"><button class="btn sl text" disabled>Text</button></span></div>
+<h2>Destructive (error role)</h2>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:20px"><span class="touch"><button class="btn sl danger">Delete data</button></span><span class="touch"><button class="btn sl outlined">Cancel</button></span></div>
+<h2>Icon buttons (40dp visual, 48dp touch target)</h2>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:20px">
+<button class="ib sl" aria-label="Favorite"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+<button class="ib sl filled" aria-label="Add"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button>
+<button class="ib sl tonal" aria-label="Edit"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button>
+<button class="ib sl outlined" aria-label="Share"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg></button>
+<button class="ib sl sel" aria-label="Notifications on" aria-pressed="true"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg></button>
+</div>
+<h2>Floating action buttons</h2>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:20px">
+<button class="fab s sl" aria-label="Add"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button>
+<button class="fab m sl" aria-label="Edit"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button>
+<button class="fab l sl" aria-label="Add"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button>
+<button class="fab ext sl"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>Compose</button>
+</div>
+<h2>Segmented button and chips</h2>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:20px">
+<div class="seg"><button class="sl on"><svg class="svg s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Day</button><button class="sl">Week</button><button class="sl">Month</button></div>
+<button class="chip sl on"><svg class="svg s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Filter</button>
+<button class="chip sl">Assist</button>
+<button class="chip sl">Suggestion</button>
+</div>
+<h2>Cards</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:20px">
+<div class="card elev"><div style="font:500 16px/24px var(--font);letter-spacing:.15px">Elevated card</div><div style="color:var(--md-on-surface-variant);margin:4px 0 12px">surfaceContainerLow with elevation 1.</div><span class="touch"><button class="btn sl text">Action</button></span></div>
+<div class="card fill"><div style="font:500 16px/24px var(--font);letter-spacing:.15px">Filled card</div><div style="color:var(--md-on-surface-variant);margin:4px 0 12px">surfaceContainerHighest, no shadow.</div><span class="touch"><button class="btn sl text">Action</button></span></div>
+<div class="card out"><div style="font:500 16px/24px var(--font);letter-spacing:.15px">Outlined card</div><div style="color:var(--md-on-surface-variant);margin:4px 0 12px">outlineVariant 1dp border.</div><span class="touch"><button class="btn sl text">Action</button></span></div>
+</div>
+<p style="color:var(--md-on-surface-variant);font-size:12px">Palette generated from a single seed color with the Material 3 baseline tone mapping. Icons are simplified Material-style glyphs.</p>
+</main>
+
+<script>
+function ripple(e){var t=e.currentTarget,r=t.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,x=(e.clientX||r.left+r.width/2)-r.left-s/2,y=(e.clientY||r.top+r.height/2)-r.top-s/2,d=document.createElement('span');d.className='rp';d.style.cssText='width:'+s+'px;height:'+s+'px;left:'+x+'px;top:'+y+'px';t.appendChild(d);setTimeout(function(){d.remove()},550)}
+document.querySelectorAll('.sl').forEach(function(el){el.addEventListener('pointerdown',ripple)});
+function setTheme(t){document.documentElement.setAttribute('data-theme',t)}
+var tb=document.getElementById('themeBtn');if(tb)tb.addEventListener('click',function(){var d=document.documentElement.getAttribute('data-theme')==='dark'||(!document.documentElement.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);setTheme(d?'light':'dark')});
+document.querySelectorAll('[role=switch]').forEach(function(el){function t(){el.setAttribute('aria-checked',el.getAttribute('aria-checked')==='true'?'false':'true');if(navigator.vibrate)navigator.vibrate(10)}el.addEventListener('click',t);el.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();t()}})});
+document.querySelectorAll('.slider').forEach(function(s){function set(e){var r=s.getBoundingClientRect(),p=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));s.style.setProperty('--p',p);s.querySelector('.ac').style.width=p*100+'%';s.querySelector('.kn').style.left=p*100+'%';s.setAttribute('aria-valuenow',Math.round(p*100))}s.addEventListener('pointerdown',function(e){s.setPointerCapture(e.pointerId);set(e);s.onpointermove=set});s.addEventListener('pointerup',function(){s.onpointermove=null})});
+document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){b.classList.toggle('on')})});
+document.querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){b.classList.toggle('on')})});
+</script>
+</body>
+</html>

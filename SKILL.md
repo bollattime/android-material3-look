@@ -90,5 +90,13 @@ Goal: the app should look and feel like "standard Android" while keeping the own
 - Light and dark screenshots checked?
 - Report: what changed, in which files, how to roll back.
 
+## Reference examples (in this repo, next to SKILL.md)
+Use these as the source of truth for look, sizes and states instead of inventing values:
+- `demo-buttons.html` - filled, tonal, elevated, outlined and text buttons (with and without icon, disabled, destructive), icon buttons, FABs, segmented button, chips, three card types. Includes state layers (hover 8%, focus/pressed 10%), ripple, light and dark theme.
+- `demo-settings.html` - a full settings screen: main-switch tonal box, grouped rows with title plus value, M3 switches (52x32dp, check icon on the thumb), slider, theme color dots, dividers, footer. Rows are 72dp two-line with 24dp icons.
+- `android-snippets.md` - the same design for Android Views: `colors.xml` (light and night), `themes.xml` with all Material 3 color roles, button/FAB/slider/MaterialSwitch layouts, the main-switch `MaterialCardView`, and a Preference-library settings screen with its Kotlin fragment.
+- `preview-*.png` - screenshots of the demos in light and dark theme.
+When the app is a WebView/HTML app, copy the CSS custom properties and the `.btn`, `.sw`, `.msw`, `.row`, `.slider` rules from the demo HTML and map them onto the app's existing classes.
+
 ## Sources
 developer.android.com: develop/ui/views/components/settings (+ organize-your-settings, customize-your-settings, components-and-attributes, use-saved-values), design/material, design/ui/mobile/guides/styles/themes, develop/ui/views/theming/themes, dynamic-colors, darktheme, guide/webapps/dark-theme, guide/topics/ui/layout/cardview, training/material/shadows-clipping, training/material/palette-colors, guide/topics/ui/accessibility/apps, studio/write/vector-asset-studio, training/animation/overview. Also source.android.com/docs/core/settings/settings-guidelines and the material-components-android getting-started doc. M3 component dimensions come from the m3.material.io specification.
