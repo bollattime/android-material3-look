@@ -20,6 +20,7 @@ Run this when the user asks to audit, review or score an app against Material 3,
 | Navigation | Bar, rail or drawer matching the size class; predictive back where applicable |
 | Motion | Appropriate easing/duration; no decoration without purpose; respects reduced-motion |
 | Accessibility | Touch targets at least 48x48dp with 8dp gaps; unique `contentDescription` / aria labels; no information by color alone; scales with system font size |
+| Platform feel | Edge-to-edge insets handled; predictive back opted in; splash screen API; icons from one family; haptics only where meaningful; RTL-safe start/end; 200% font scale OK (`platform-topics.md`) |
 | Settings | Max 10-15 rows per screen; title plus value on each row; switches over checkboxes; groups with dividers |
 
 ## Quick checks (adapt paths)

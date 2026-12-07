@@ -13,6 +13,17 @@ Goal: the app should look and feel like "standard Android" while keeping the own
 3. Apply to the home screen and settings screen first, get approval, then roll out. Back up the file before large edits.
 4. When a fact may have changed, re-read the linked developer.android.com page. Numbers below come from those pages unless marked "M3 spec".
 
+## 0a. Decision tree (what to read for which request)
+| Request | Do this |
+|---|---|
+| "Make my settings screen look like Android" | Section 6, `demo-settings.html`, `android-snippets.md` (Views) or `compose-snippets.md` |
+| "Which component / what size?" | `components.md`, then `reference-tokens.md` |
+| "Restyle the whole app" | Scope in section 0, then `migration.md`; start with home and settings screens |
+| "It does not feel like Android" (even though colors are right) | `platform-topics.md`: insets, predictive back, font scale, icons, haptics |
+| WebView or HTML app | Section 9 plus the CSS in `demo-*.html` |
+| New screen design | `demo-app.html` as the reference layout, then pick components from `components.md` |
+| Audit / score | Section 9c and `audit.md` |
+
 ## 0b. Choose the platform path
 | Target | Preferred path |
 |---|---|
@@ -111,6 +122,7 @@ When asked to audit, review or score an app, follow `audit.md`: score each categ
 - Settings: <= 15 items per screen, every row has title plus status?
 - Bottom bar layout, artwork and brand colors untouched (only the shadow added)?
 - No item from the anti-pattern list (9b) left in the changed files?
+- Edge-to-edge insets, predictive back and 200% font size checked (`platform-topics.md`)?
 - Light and dark screenshots checked?
 - Report: what changed, in which files, how to roll back.
 
@@ -119,6 +131,9 @@ Use these as the source of truth for look, sizes and states instead of inventing
 - `demo-buttons.html` - filled, tonal, elevated, outlined and text buttons (with and without icon, disabled, destructive), icon buttons, FABs, segmented button, chips, three card types. Includes state layers (hover 8%, focus/pressed 10%), ripple, light and dark theme.
 - `demo-settings.html` - a full settings screen: main-switch tonal box, grouped rows with title plus value, M3 switches (52x32dp, check icon on the thumb), slider, theme color dots, dividers, footer. Rows are 72dp two-line with 24dp icons.
 - `android-snippets.md` - the same design for Android Views: `colors.xml` (light and night), `themes.xml` with all Material 3 color roles, button/FAB/slider/MaterialSwitch layouts, the main-switch `MaterialCardView`, and a Preference-library settings screen with its Kotlin fragment.
+- `components.md` - catalog of about 35 components: when to use each, Compose / Views / CSS names, key dimensions, and a "which component for which job" list.
+- `platform-topics.md` - what makes an app feel native beyond components: edge-to-edge, splash screen, predictive back, font scaling, icons, haptics, RTL, notifications and widgets, dynamic vs brand color, testing.
+- `migration.md` - step-by-step moves from Material Components / MD2 to Material 3, adding Compose to a Views app, WebView alignment, Flutter, and when to use Expressive.
 - `demo-app.html` - two complete example app screens (a task-tracker home screen and an add-task bottom sheet): top greeting, search bar, filter chips, progress card, stat cards with thin shadow, 72dp list rows with checkboxes, extended FAB, navigation bar with pill indicator, outlined text fields, bottom sheet with scrim. Light and dark.
 - `demo-tokens.html` - a visual token sheet: all color roles for light and dark, elevation levels 0-5 (tonal overlay plus shadow), shape scale, type scale, state layers, and window size classes.
 - `compose-snippets.md` - Jetpack Compose version of the same design: `AppTheme` with the full light/dark `ColorScheme`, button gallery, FABs, chips, settings screen with a main-switch card, and window size classes.
@@ -129,3 +144,5 @@ When the app is a WebView/HTML app, copy the CSS custom properties and the `.btn
 
 ## Sources
 developer.android.com: develop/ui/views/components/settings (+ organize-your-settings, customize-your-settings, components-and-attributes, use-saved-values), design/material, design/ui/mobile/guides/styles/themes, develop/ui/views/theming/themes, dynamic-colors, darktheme, guide/webapps/dark-theme, guide/topics/ui/layout/cardview, training/material/shadows-clipping, training/material/palette-colors, guide/topics/ui/accessibility/apps, studio/write/vector-asset-studio, training/animation/overview. Also source.android.com/docs/core/settings/settings-guidelines and the material-components-android getting-started doc. M3 component dimensions come from the m3.material.io specification. Compose guidance follows developer.android.com/develop/ui/compose/designsystems/material3 and the Material 3 token tables in `reference-tokens.md`.
+
+Ideas for the component catalog, anti-pattern list and audit rubric were informed by other open-source Material 3 skills (hamen/material-3-skill, ehmo/platform-design-skills, wshobson/agents); all text here is written independently from the official sources above.
